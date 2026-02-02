@@ -48,7 +48,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ settings, onOpenSettings }
 
   if (!settings?.isConnected) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-light-bg flex items-center justify-center p-4">
         <div className="text-center max-w-md">
           <div className="mb-6">
             <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
@@ -56,9 +56,9 @@ export const Dashboard: React.FC<DashboardProps> = ({ settings, onOpenSettings }
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
             </div>
-            <h1 className="text-2xl font-bold text-gray-900 mb-2">D365 Batch Job Monitor</h1>
-            <p className="text-gray-600 mb-6">
-              Connect to your D365 environment to monitor critical batch jobs with real-time status indicators.
+            <h1 className="text-2xl font-bold text-charcoal mb-2">PulseWatch</h1>
+            <p className="text-soft-gray mb-6">
+              Never miss a critical D365 batch job failure again. Real-time monitoring with color-coded status indicators.
             </p>
           </div>
 
@@ -78,7 +78,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ settings, onOpenSettings }
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-light-bg">
       {/* Header */}
       <div className="bg-white shadow-sm border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -90,8 +90,8 @@ export const Dashboard: React.FC<DashboardProps> = ({ settings, onOpenSettings }
                 </svg>
               </div>
               <div>
-                <h1 className="text-lg font-semibold text-gray-900">D365 Batch Monitor</h1>
-                <p className="text-sm text-gray-600">
+                <h1 className="text-lg font-semibold text-charcoal">PulseWatch</h1>
+                <p className="text-sm text-soft-gray">
                   {summary.total} jobs monitored • {summary.failed} failed • {summary.warning} warnings
                 </p>
               </div>

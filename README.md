@@ -1,96 +1,92 @@
-# D365 Batch Job Heartbeat Monitor
+# PulseWatch
 
-A real-time monitoring dashboard for critical Microsoft Dynamics 365 Finance & Operations batch jobs. Provides color-coded status indicators to quickly identify failed or delayed jobs before they impact business operations.
+**Never miss a critical D365 batch job failure again.**
 
-## Features
+Real-time monitoring for Microsoft Dynamics 365 batch jobs with color-coded status indicators. Connect in 5 minutes, monitor 10 critical processes, catch issues before they impact your business.
 
-- **Real-time Monitoring**: Connect to your D365 environment via OData API
-- **Visual Status Indicators**: Color-coded status (Green/Yellow/Red) for immediate problem identification
-- **Critical Job Focus**: Monitors 10 predefined critical batch jobs common to most D365 implementations
-- **Mobile Responsive**: Check job status on-the-go from any device
-- **Secure Storage**: Credentials stored locally in browser only
-- **Quick Setup**: Connect in under 5 minutes with clear setup instructions
+[![Live Demo](https://img.shields.io/badge/🔴_Live_Demo-Try_Now-1E40AF)](https://d365-batch-monitor.vercel.app)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?logo=typescript&logoColor=white)](#)
+[![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)](#)
 
-## Setup Instructions
+![PulseWatch Dashboard](https://via.placeholder.com/800x400/1E40AF/FFFFFF?text=PulseWatch+Dashboard+Screenshot)
 
-### 1. Obtain D365 API Access
+## Why PulseWatch?
 
-You'll need access to your D365 Finance & Operations environment's OData API:
+Your D365 batch jobs are the backbone of your business:
+- **Customer invoices** that drive revenue 💰
+- **Payroll calculations** that pay your team 👥
+- **Inventory updates** that fulfill orders 📦
+- **Financial reports** that inform decisions 📊
 
-**Option A: Service Account (Recommended)**
-1. In D365, go to **System Administration > Setup > Azure Active Directory applications**
-2. Create a new application registration or use existing service account
-3. Note the **Client ID** and generate a **Client Secret**
-4. Assign appropriate security roles (typically **System user** with batch job read permissions)
+When these jobs fail, you usually discover it hours or days later—when the damage is already done.
 
-**Option B: Personal Access Token**
-1. Use your D365 username/password with OAuth flow
-2. Generate a bearer token using your organization's authentication method
+**PulseWatch changes that.** Get real-time visibility with color-coded alerts:
+- 🟢 **Green:** Job healthy (completed successfully)
+- 🟡 **Yellow:** Warning (delayed but not failed)
+- 🔴 **Red:** Failed (immediate attention required)
 
-### 2. Configure the Application
+## ⚡ Quick Start
 
-1. Open the D365 Batch Monitor application
-2. Click **"Connect to D365"** or the **Settings** button
-3. Fill in the required information:
-   - **Environment URL**: Your D365 F&O environment URL (e.g., `https://yourenvironment.operations.dynamics.com`)
-   - **Username**: Your D365 username (optional for service accounts)
-   - **Access Token**: Your bearer token or service account credentials
+### 1. Connect to D365
+```
+Environment URL: https://yourenvironment.operations.dynamics.com
+Access Method: Service Account or Personal Token
+Setup Time: 5 minutes
+```
 
-### 3. Test Connection
+### 2. Monitor Critical Jobs
+- Ledger Journal Posting
+- Customer Invoicing
+- Inventory Closing
+- Vendor Invoice Processing
+- Payroll Calculation
+- Financial Reporting
+- Data Export to Warehouse
+- Master Planning Run
+- Financial Consolidation
+- Bank Reconciliation
 
-1. Click **"Test Connection"** to verify your credentials
-2. Wait for the success confirmation (✓ Connected)
-3. Click **"Save Settings"** to store your configuration locally
+### 3. Stay Alert
+Mobile-responsive dashboard works on any device. Check status during your commute, from home, anywhere you need peace of mind.
 
-### 4. Monitor Your Jobs
+## 🚀 Features
 
-Once connected, the dashboard will display:
-- Color-coded status for each critical batch job
-- Last run times and execution duration
-- Job descriptions and expected frequencies
-- Overall health summary
+### Real-Time Monitoring
+Direct connection to D365 OData API provides live status updates for all critical batch processes.
 
-## Monitored Batch Jobs
+### Secure & Private
+- Credentials stored in browser localStorage only
+- No data transmitted to external servers
+- Direct browser-to-D365 connection
+- Zero cloud storage or tracking
 
-The application monitors these critical D365 batch jobs by default:
+### Mobile-First Design
+Responsive interface optimized for checking status on phones, tablets, and desktops.
 
-| Job Name | Description | Frequency |
-|----------|-------------|-----------|
-| Ledger Journal Posting | Posts pending journal entries to GL | Daily |
-| Inventory Closing | Closes inventory periods | Daily |
-| Customer Invoicing | Processes customer invoices | Every 4 hours |
-| Vendor Invoice Processing | Processes vendor invoices | Every 8 hours |
-| Payroll Calculation | Calculates employee payroll | Weekly |
-| Financial Reporting | Generates financial statements | Daily |
-| Data Export to DW | Exports data to warehouse | Every 12 hours |
-| Master Planning Run | Optimizes inventory/production | Daily |
-| Financial Consolidation | Consolidates multi-entity data | Daily |
-| Bank Reconciliation | Reconciles bank statements | Daily |
+### Enterprise-Ready
+- Supports service account authentication
+- Professional tool for D365 administrators
+- Built with enterprise security practices
+- No IT approval bottlenecks
 
-## Status Indicators
+### Zero Configuration
+Pre-configured to monitor the 10 most critical batch jobs found in every D365 implementation.
 
-- 🟢 **Green (Healthy)**: Job completed successfully within expected timeframe
-- 🟡 **Yellow (Warning)**: Job is delayed but hasn't failed (1.5x expected frequency)
-- 🔴 **Red (Failed)**: Job failed or hasn't run in 2x expected timeframe
+## 🏗️ Built With
 
-## Security & Privacy
-
-- **Local Storage Only**: All credentials stored in your browser's localStorage
-- **No External Transmission**: Credentials only sent to your D365 environment
-- **No Cloud Storage**: No data transmitted to external servers
-- **Browser-Based**: Fully client-side application
-
-## Development
-
-Built with:
 - **React 18** with TypeScript
 - **Tailwind CSS** for styling
-- **Vite** for build tooling
+- **Vite** for lightning-fast builds
 - **D365 OData API** for real-time data
 
-### Local Development
+## 🔧 Development
 
 ```bash
+# Clone repository
+git clone https://github.com/YDP-Chris/d365-batch-monitor.git
+cd d365-batch-monitor
+
 # Install dependencies
 npm install
 
@@ -101,36 +97,58 @@ npm run dev
 npm run build
 ```
 
-## Troubleshooting
+## 🔐 Security & Compliance
 
-### Connection Issues
+PulseWatch follows security best practices:
+- **Local-only credential storage** (localStorage)
+- **Direct API connections** (no proxy servers)
+- **Read-only access** to D365 data
+- **Standard OAuth flows** for authentication
+- **No external data transmission**
 
-**"Connection failed" error:**
-- Verify your environment URL is correct and accessible
-- Check that your access token is valid and not expired
-- Ensure your user/service account has appropriate permissions
-- Try accessing the environment URL directly in your browser
+Perfect for organizations with strict data privacy requirements.
 
-**"No batch jobs found":**
-- Verify your account has read access to batch job entities
-- Check if batch jobs are actually configured in your environment
-- Contact your D365 administrator for permission verification
+## 📖 Documentation
 
-### Performance Issues
+### Supported D365 Versions
+- D365 Finance & Operations (Cloud)
+- D365 Finance & Operations (On-premises with API access)
+- Any D365 environment with OData API enabled
 
-**Slow loading:**
-- Check your network connection to the D365 environment
-- Verify the D365 environment is responding normally
-- Consider the geographical distance to your D365 datacenter
+### Authentication Methods
+- **Service Account:** Recommended for production use
+- **Personal Token:** Good for testing and individual use
+- **OAuth Flows:** Standard enterprise authentication
 
-## Support
+### API Requirements
+- Read access to BatchJob entity
+- OData endpoint availability
+- Standard D365 security roles
 
-For technical issues:
-1. Check the browser console for error messages
-2. Verify your D365 environment status
-3. Test API access using tools like Postman
-4. Contact your D365 system administrator for permission issues
+## 🤝 Contributing
 
-## License
+Found a bug? Want a feature? Contributions welcome!
 
-This tool is provided as-is for monitoring D365 environments. Ensure compliance with your organization's data access policies before use.
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit changes (`git commit -m 'Add AmazingFeature'`)
+4. Push to branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📄 License
+
+MIT License - see [LICENSE](LICENSE) file for details.
+
+## ⭐ Support
+
+If PulseWatch helps monitor your D365 environment, consider:
+- ⭐ Starring this repository
+- 🐛 Reporting issues you find
+- 💡 Suggesting new features
+- 📢 Sharing with other D365 professionals
+
+---
+
+**Built by D365 professionals, for D365 professionals.**
+
+*Never miss another critical batch job failure.*
